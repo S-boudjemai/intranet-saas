@@ -163,15 +163,12 @@ export class TicketsService {
     }
 
     // Envoyer notifications push aux managers (ne pas faire échouer la création)
-    console.log(
-      `📱 PUSH DEBUG - Sending push notifications to ${managers.length} managers:`,
-      managers.map((m) => m.id),
-    );
+    // Debug logging for push notifications - contains user IDs
+    // console.log(`📱 PUSH DEBUG - Sending push notifications to ${managers.length} managers:`, managers.map((m) => m.id));
     try {
       for (const manager of managers) {
-        console.log(
-          `📱 PUSH DEBUG - Attempting to send push to manager ${manager.id}`,
-        );
+        // Debug: attempting push notification
+        // console.log(`📱 PUSH DEBUG - Attempting to send push to manager ${manager.id}`);
         try {
           await this.notificationsService.sendPushToUser(manager.id, {
             title: 'Nouveau ticket',
@@ -183,14 +180,11 @@ export class TicketsService {
             },
             tag: `ticket-${savedTicket.id}`,
           });
-          console.log(
-            `📱 PUSH DEBUG - Successfully sent push to manager ${manager.id}`,
-          );
+          // Debug: successful push notification 
+          // console.log(`📱 PUSH DEBUG - Successfully sent push to manager ${manager.id}`);
         } catch (pushError) {
-          console.warn(
-            `📱 PUSH DEBUG - Failed to send push to manager ${manager.id}:`,
-            pushError.message,
-          );
+          // Keep this warning for production debugging
+          console.warn(`Failed to send push to manager ${manager.id}:`, pushError.message);
         }
       }
     } catch (error) {
@@ -809,16 +803,17 @@ export class TicketsService {
    * Supprime tous les tickets de tous les tenants (admin seulement)
    */
   async deleteAllGlobal(user: JwtUser, tenantId?: string): Promise<number> {
-    console.log('deleteAllGlobal called with user:', { 
-      userId: user.userId, 
-      role: user.role, 
-      tenantId,
-      tenantIdType: typeof tenantId 
-    });
+    // Debug logging for deleteAllGlobal - contains user data
+    // console.log('deleteAllGlobal called with user:', { 
+    //   userId: user.userId, 
+    //   role: user.role, 
+    //   tenantId,
+    //   tenantIdType: typeof tenantId 
+    // });
 
     // Vérifier que l'utilisateur est admin
     if (user.role !== Role.Admin) {
-      console.error('Non-admin user attempted to delete all tickets:', user);
+      console.error('Non-admin user attempted to delete all tickets - userId:', user.userId);
       throw new ForbiddenException('Seuls les admins peuvent supprimer tous les tickets');
     }
 
@@ -830,7 +825,8 @@ export class TicketsService {
       if (tenantId) {
         // tenant_id dans ticket.entity est de type string
         whereConditions.tenant_id = tenantId.toString();
-        console.log(`Filtering tickets for tenant: ${tenantId} (as string: ${tenantId.toString()})`);
+        // Debug logging for tenant filtering
+        // console.log(`Filtering tickets for tenant: ${tenantId} (as string: ${tenantId.toString()})`);
       } else {
 
       }
@@ -874,7 +870,8 @@ export class TicketsService {
       }
 
       // Supprimer les tickets - PostgreSQL gérera automatiquement les cascades grâce à onDelete: 'CASCADE'
-      console.log('Deleting tickets from database (with CASCADE)...');
+      // Debug: starting database deletion
+      // console.log('Deleting tickets from database (with CASCADE)...');
       await this.ticketsRepo.remove(tickets);
 
       // Supprimer les fichiers S3 de manière asynchrone sans bloquer

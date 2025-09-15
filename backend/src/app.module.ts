@@ -25,8 +25,9 @@ import { validationSchema } from './config/env.validation';
 import { HealthModule } from './health/health.module';
 import { AdminModule } from './admin/admin.module';
 import { SetupModule } from './setup/setup.module';
-import { AuditsModule } from './audits/audits.module';
-import { PlanningModule } from './planning/planning.module';
+// TEMPORAIREMENT DÉSACTIVÉ POUR V1 - Réactiver pour v2
+// import { AuditsModule } from './audits/audits.module';
+// import { PlanningModule } from './planning/planning.module';
 import { EmailModule } from './common/email/email.module';
 
 @Module({
@@ -75,7 +76,8 @@ import { EmailModule } from './common/email/email.module';
       inject: [ConfigService],
       useFactory: (cfg: ConfigService) => {
         // Option SQLite pour développement local si PostgreSQL ne fonctionne pas
-        console.log('🔍 USE_SQLITE:', cfg.get<string>('USE_SQLITE'));
+        // Configuration logging - uncomment for debugging
+        // console.log('🔍 USE_SQLITE:', cfg.get<string>('USE_SQLITE'));
         if (cfg.get<string>('USE_SQLITE') === 'true') {
 
           return {
@@ -98,7 +100,8 @@ import { EmailModule } from './common/email/email.module';
         }
 
         if (databaseUrl) {
-          console.log('🚀 Using DATABASE_URL for connection');
+          // Database configuration logging - uncomment for debugging
+          // console.log('🚀 Using DATABASE_URL for connection');
           return {
             type: 'postgres',
             url: databaseUrl,
@@ -119,12 +122,13 @@ import { EmailModule } from './common/email/email.module';
           throw new Error('DATABASE_URL must be set in production. Individual DB_* variables are not supported in production.');
         }
 
-        console.log('🔧 Using local PostgreSQL config (dev only):', {
-          host: cfg.get<string>('DB_HOST'),
-          port: cfg.get<string>('DB_PORT'),
-          username: cfg.get<string>('DB_USER'),
-          database: cfg.get<string>('DB_NAME'),
-        });
+        // Local PostgreSQL configuration logging - uncomment for debugging
+        // console.log('🔧 Using local PostgreSQL config (dev only):', {
+        //   host: cfg.get<string>('DB_HOST'),
+        //   port: cfg.get<string>('DB_PORT'),
+        //   username: cfg.get<string>('DB_USER'),
+        //   database: cfg.get<string>('DB_NAME'),
+        // });
 
         return {
           type: 'postgres' as const,
@@ -161,8 +165,9 @@ import { EmailModule } from './common/email/email.module';
     HealthModule,
     AdminModule,
     SetupModule,
-    AuditsModule,
-    PlanningModule,
+    // TEMPORAIREMENT DÉSACTIVÉ POUR V1 - Réactiver pour v2
+    // AuditsModule,
+    // PlanningModule,
     EmailModule,
   ],
 

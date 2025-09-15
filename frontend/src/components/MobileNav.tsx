@@ -158,7 +158,8 @@ export default function MobileNav() {
                 </span>
               </NavLink>
 
-              {canManage && (
+              {/* TEMPORAIREMENT DÉSACTIVÉ POUR V1 - Réactiver pour v2 */}
+              {/* {canManage && (
                 <>
                   <NavLink
                     to="/audits"
@@ -180,7 +181,7 @@ export default function MobileNav() {
                     Planning
                   </NavLink>
                 </>
-              )}
+              )} */}
 
               {canManage && (
                 <>

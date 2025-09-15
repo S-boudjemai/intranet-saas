@@ -16,7 +16,8 @@ export class SetupService {
         ALTER TABLE users 
         ADD COLUMN IF NOT EXISTS name character varying DEFAULT NULL
       `).catch(err => {
-        console.log('Column name might already exist:', err.message);
+        // Column might already exist - expected during setup
+        // console.log('Column name might already exist:', err.message);
       });
 
       // 2. Créer la table audit_template_items sans foreign key pour l'instant
@@ -33,7 +34,8 @@ export class SetupService {
           updated_at TIMESTAMP NOT NULL DEFAULT now()
         )
       `).catch(err => {
-        console.log('Table audit_template_items might already exist:', err.message);
+        // Table might already exist - expected during setup
+        // console.log('Table audit_template_items might already exist:', err.message);
       });
 
       // 3. Vérifier les résultats

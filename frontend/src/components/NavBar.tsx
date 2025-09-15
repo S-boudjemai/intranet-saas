@@ -180,7 +180,8 @@ export default function NavBar() {
                   />
                 </NavLink>
 
-                {canManage && (
+                {/* TEMPORAIREMENT DÉSACTIVÉ POUR V1 - Réactiver pour v2 */}
+                {/* {canManage && (
                   <>
                     <NavLink 
                       to="/audits" 
@@ -196,7 +197,7 @@ export default function NavBar() {
                       Planning
                     </NavLink>
                   </>
-                )}
+                )} */}
 
                 {canManage && (
                   <>
@@ -276,7 +277,8 @@ export default function NavBar() {
                           >
                             Annonces
                           </Link>
-                          {canManage && (
+                          {/* TEMPORAIREMENT DÉSACTIVÉ POUR V1 - Réactiver pour v2 */}
+                          {/* {canManage && (
                             <Link
                               to="/audits"
                               className="block px-3 py-2 text-sm rounded-lg hover:bg-muted"
@@ -284,7 +286,7 @@ export default function NavBar() {
                             >
                               Audits
                             </Link>
-                          )}
+                          )} */}
                           {canManage && (
                             <>
                               <Link

@@ -59,7 +59,8 @@ export class NotificationsGateway
 
       // Vérifier le token JWT
       const payload = this.jwtService.verify(token);
-      console.log('🔍 JWT Payload reçu:', JSON.stringify(payload, null, 2));
+      // JWT payload contains sensitive data - logged only in development
+      // console.log('🔍 JWT Payload reçu:', JSON.stringify(payload, null, 2));
 
       // Normaliser le userId (maintenant toujours présent grâce à auth.service.ts)
       const userId = payload.userId || payload.id;
@@ -71,9 +72,8 @@ export class NotificationsGateway
       client.userId = userId;
       client.tenantId = payload.tenant_id || payload.tenantId;
 
-      console.log(
-        `✅ User ${client.userId} connecté (tenant: ${client.tenantId})`,
-      );
+      // User connection logged - consider removing in production
+      // console.log(`✅ User ${client.userId} connecté (tenant: ${client.tenantId})`);
 
       // Enregistrer la connexion
       if (client.userId) {
@@ -83,9 +83,8 @@ export class NotificationsGateway
       // Rejoindre une room spécifique au tenant
       client.join(`tenant_${client.tenantId}`);
 
-      console.log(
-        `📍 User ${client.userId} rejoint la room tenant_${client.tenantId}`,
-      );
+      // Room join logged - consider removing in production
+      // console.log(`📍 User ${client.userId} rejoint la room tenant_${client.tenantId}`);
 
     } catch (error: any) {
       // Gestion spécifique des erreurs JWT
@@ -112,9 +111,8 @@ export class NotificationsGateway
   sendToUser(userId: number, event: string, data: any) {
     const socketId = this.connectedUsers.get(userId);
 
-    console.log(
-      `🔍 sendToUser - userId: ${userId}, event: ${event}, socketId: ${socketId}`,
-    );
+    // Debug logging for user notifications - consider removing in production
+    // console.log(`🔍 sendToUser - userId: ${userId}, event: ${event}, socketId: ${socketId}`);
 
     if (socketId) {
 

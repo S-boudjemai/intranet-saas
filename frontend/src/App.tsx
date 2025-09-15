@@ -35,8 +35,9 @@ import Announcements from "./pages/AnnouncementsPage";
 import AnnouncementsNew from "./pages/AnnouncementsPageNew";
 import LandingPage from "./pages/LandingPage";
 import UsersPage from "./pages/UsersPage"; // <-- Import de la page Utilisateurs
-import AuditsPage from "./pages/AuditsPage"; // <-- Import de la page Audits
-import PlanningPage from "./pages/PlanningPage"; // <-- Import de la page Planning
+// TEMPORAIREMENT DÉSACTIVÉ POUR V1 - Réactiver pour v2
+// import AuditsPage from "./pages/AuditsPage"; // <-- Import de la page Audits
+// import PlanningPage from "./pages/PlanningPage"; // <-- Import de la page Planning
 // DEV ONLY - import PushTestPage from "./pages/PushTestPage";
 
 
@@ -102,8 +103,9 @@ const AppContent = () => {
             <Route path="/tickets" element={<TicketsPage />} />
             <Route path="/announcements" element={<AnnouncementsNew />} />
             
+            {/* TEMPORAIREMENT DÉSACTIVÉ POUR V1 - Réactiver pour v2 */}
             {/* Audits & Planning - manager/admin seulement */}
-            <Route 
+            {/* <Route 
               path="/audits" 
               element={
                 <RoleProtectedRoute allowedRoles={['admin', 'manager']}>
@@ -118,7 +120,7 @@ const AppContent = () => {
                   <PlanningPage />
                 </RoleProtectedRoute>
               } 
-            />
+            /> */}
             {/* <Route path="/announcements-old" element={<Announcements />} /> */}
             
             {/* Users - adaptatif selon le mode */}
